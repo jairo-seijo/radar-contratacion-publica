@@ -186,4 +186,33 @@ Tiempo: 1 h 05 min
 - Falso negativo: un dato que sí cumple, pero el filtro lo deja fuera.
 
 **Frase para la entrevista**
-"Publiqué la v0.1 con un README que incluye hallazgos y limitaciones conocidas. Antes de publicarla, cloné el
+"Publiqué la v0.1 con un README que incluye hallazgos y limitaciones conocidas. 
+
+## Cierre del nivel 1 – Revisión del proyecto
+
+Fechas: 2026-11-30
+Tiempo: 20 min
+
+**Qué hice**
+- Revisé el proyecto con Claude haciendo de mentor: la guía, el código del repo y lo que pide el sector en 2026.
+- Decidí cambiar Prefect por Airflow en el nivel 4 y meter dbt en el nivel 2 para el modelo en estrella y los tests.
+- Descarté Spark e Iceberg para este proyecto: mis datos no los necesitan.
+- Dejé pendiente la nube (AWS o Azure) hasta contar 20 ofertas reales.
+- No cambia nada en la v0.1: los cambios son para los niveles 2–4.
+
+**Qué falló**
+- Esta revisión tocaba antes de publicar la v0.1 y se hizo después.
+- Mi primera idea fue aceptarlo todo sin más. Hay que mirar qué cuesta cada cambio en horas y saber explicar el porqué.
+
+**Qué aprendí**
+- Las herramientas se eligen con datos, no por moda: Prefect lo usa el 1,3 % y Airflow es el estándar.
+- Toda decisión tiene un coste (trade-off): Airflow es más difícil de montar, pero es lo que piden las empresas.
+- Meter una herramienta que el proyecto no necesita (Spark aquí) es sobreingeniería.
+
+**Conceptos para repasar**
+- Orquestador: Airflow vs Prefect.
+- dbt: qué es y para qué sirve.
+- Trade-off.
+
+**Frase para la entrevista**
+"Al terminar la v0.1 revisé el stack con datos del sector. Cambié Prefect por Airflow porque es el estándar, aunque cueste más montarlo, y descarté Spark porque mis datos caben en DuckDB."
