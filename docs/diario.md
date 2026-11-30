@@ -216,3 +216,5 @@ Tiempo: 20 min
 
 **Frase para la entrevista**
 "Al terminar la v0.1 revisé el stack con datos del sector. Cambié Prefect por Airflow porque es el estándar, aunque cueste más montarlo, y descarté Spark porque mis datos caben en DuckDB."
+
+- Decidí la nube: Azure, porque es lo que más piden en Galicia y en Asturias (mi zona prioritaria). Coste: +6–10 h en el nivel 4.
