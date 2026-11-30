@@ -191,7 +191,8 @@ Tiempo: 1 h 05 min
 ## Cierre del nivel 1 – Revisión del proyecto
 
 Fechas: 2026-11-30
-Tiempo: 20 min
+Tiempo: 50 min (sesión del proyecto). Fuera del proyecto: ~25 min de LinkedIn (aprox.)
+Decisión de nube: Azure, por las ofertas junior de Galicia y Asturias.
 
 **Qué hice**
 - Revisé el proyecto con Claude haciendo de mentor: la guía, el código del repo y lo que pide el sector en 2026.
