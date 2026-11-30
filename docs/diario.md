@@ -153,3 +153,37 @@ Me costó no conocer todas las palabras de SQL, porque tengo poca experiencia, p
 - Buscar por 'concello' limita a esa palabra y deja fuera los sinónimos (falso negativo): "Ayuntamiento de Vigo" no salía y tenía 127 licitaciones. Para Galicia hace falta la provincia (nivel 2).
 - NULL forma su propia caja: 34.274 filas sin adjudicatario (56 %). Se quita con IS NOT NULL, no con != NULL.
 - Ya subido a GitHub no se reescribe: se arregla con un commit nuevo (style: para cambios de formato).
+
+## Paso 1.10 – README y release v0.1
+
+Fechas: 2026-11-30
+Tiempo: 1 h 05 min
+
+**Qué hice**
+- Actualicé `docs/fuente_datos.md` con lo medido de Galicia en el 1.9 (Santiago 38, Tomiño 24, A Estrada 19; Vigo se escapa porque se llama "Ayuntamiento").
+- Escribí el README: qué hace hoy el proyecto, 3 hallazgos con cifras, cómo funciona, cómo ejecutarlo, limitaciones conocidas, hoja de ruta y origen de los datos.
+- Probé el README como un desconocido: cloné el repo en `/tmp` y `uv sync` funcionó.
+- Creé la etiqueta `v0.1` y publiqué la primera release en GitHub.
+
+**Qué falló**
+- Mezclé dos limitaciones distintas: las versiones repetidas (cada cambio de estado es una entrada nueva) y los lotes (varios adjudicatarios en una licitación).
+- El enlace a "Hoja de ruta" estaba roto hasta escribir esa sección. Lo vi yo.
+- La segunda opinión sobre la guía tocaba antes de la release y se pasó. Se hace ahora, al cerrar el nivel 1.
+
+**Qué aprendí**
+- Cómo cerrar una versión de un proyecto y presentarla para que otros la entiendan.
+- El README dice lo que el proyecto hace hoy; lo que hará va aparte, en la hoja de ruta.
+- Reconocer las limitaciones suma: demuestra que entiendo mis datos.
+- Una release es una versión congelada del código que se puede descargar, como una revisión de un plano.
+- `git push` no sube las etiquetas: hay que hacer `git push origin v0.1`.
+
+**Qué me costó / qué me sorprendió**
+- Los conceptos: todo es nuevo para mí.
+
+**Conceptos para repasar**
+- Etiqueta (tag) vs release; versionado semántico (v0.1, v1.0).
+- Reproducibilidad: que otra persona pueda ejecutar el proyecto con el README.
+- Falso negativo: un dato que sí cumple, pero el filtro lo deja fuera.
+
+**Frase para la entrevista**
+"Publiqué la v0.1 con un README que incluye hallazgos y limitaciones conocidas. Antes de publicarla, cloné el
