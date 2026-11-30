@@ -73,7 +73,7 @@ Documentación:
 
 ## 8. Dudas pendientes
 
-- Galicia: en un fichero de octubre de 2026 aparecen unas 10 licitaciones de concellos y alguna de la Xunta, así que al menos una parte está en este conjunto. Falta cuantificarlo en el paso 1.9 y saber si el resto llega por agregación.
+- - Galicia (medido en el paso 1.9, octubre de 2026): algunos órganos se llaman "Concello" y otros "Ayuntamiento", así que es difícil agruparlos por el nombre. Con `ILIKE '%concello%'` salen Santiago (38), Tomiño (24) y A Estrada (19), pero el Ayuntamiento de Vigo (127) se queda fuera: es un falso negativo. Para filtrar bien Galicia hará falta la provincia o el NIF del órgano (nivel 2). Sigue sin saberse si el resto de Galicia llega por agregación.
 - ¿Cuántas licitaciones hay en un año? Pendiente de medir.
 
 Preguntas que el proyecto debería responder:
