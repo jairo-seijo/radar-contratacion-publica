@@ -100,3 +100,56 @@ Tiempo: 4 h
 ### Cómo lo contaría en una entrevista
 
 "Automaticé la ingesta: el downloader descarga el ZIP mensual, valida que sea un ZIP porque la fuente devuelve 200 con páginas de error, evita descargas repetidas y procesa unos 1,7 GB de XML hasta un CSV de unas 62.000 filas. Limitación conocida: hay licitaciones repetidas por versiones, que resolveré en el nivel 2."
+
+## Paso 1.9 – Preguntas con SQL
+
+Fechas: 2026-11-24 a 2026-11-30
+Tiempo: 4 h 40 min
+
+### Qué hice
+
+- Elegí DuckDB en vez de SQLite: está hecho para análisis, lee el CSV directamente y es el motor del nivel 2.
+- Instalé DuckDB y respondí 6 preguntas en `sql/analisis_nivel1.sql`: total de licitaciones, top 10 órganos, concellos de Galicia, top 10 empresas, sectores CPV que mueven más dinero e importe medio.
+- Comprobé que DuckDB cuenta las mismas 61.638 filas que guardó pandas (reconciliación) y revisé los tipos de cada columna con DESCRIBE.
+
+### Qué falló
+
+- Puse el nombre del AS donde iba la columna real del CSV (en GROUP BY y en WHERE).
+- Hice push sin guardar el fichero: lo arreglé con un commit nuevo (style:), no con --amend, porque ya estaba en GitHub.
+- Mi filtro por "concello" dejaba fuera "Ayuntamiento de Vigo" (127 licitaciones): falso negativo.
+
+### Qué aprendí
+
+- Extraer es elegir qué campos saco; limpiar es arreglar sus valores. Bronze solo está extraído.
+- Si no voy a hacer cuentas con un código, es texto: si el CPV fuera número, 03 se quedaría en 3.
+- Orden de ejecución: FROM → WHERE → GROUP BY → SELECT → ORDER BY → LIMIT. Por eso WHERE no ve los apodos del AS y ORDER BY sí.
+- NULL es "no sé": se filtra con IS NOT NULL, no con != NULL. Forma su propia caja al agrupar (34.274 filas sin adjudicatario).
+- Buscar por una palabra encuentra esa palabra, no la idea: se escapan sinónimos y traducciones.
+- Granularidad: por código CPV gana el equipo médico; por división (2 dígitos) ganan las obras. Los mismos datos dan respuestas distintas.
+- Media 1,81 millones y mediana 84.797 €: unos pocos contratos gigantes engañan a la media.
+
+### Qué me costó y qué me gustó
+
+Me costó no conocer todas las palabras de SQL, porque tengo poca experiencia, pero se entiende bastante bien. Lo que más me llevo es que hay que analizar bien los resultados, porque es bastante fácil que te mientan.
+
+### Conceptos para repasar
+
+- Falso negativo y falso positivo.
+- Por qué != NULL no funciona.
+- Orden de ejecución de SQL.
+
+### Cómo lo contaría en una entrevista
+
+"Respondí con SQL en DuckDB a seis preguntas sobre 61.638 licitaciones. Lo más útil fue desconfiar de los resultados: descubrí que mi filtro dejaba fuera el ayuntamiento más grande de Galicia, que la media de importe era 21 veces la mediana por unos pocos contratos gigantes, y documenté las limitaciones, como las versiones repetidas, que resolveré en el nivel 2."
+
+### Notas en sucio (26-nov)
+
+- Extraer vs limpiar: extraer es elegir qué campos saco del XML y dejar el resto; limpiar es arreglar los valores de esos campos (saltos de línea, texto a número, filas repetidas). En bronze solo he extraído, todavía no he limpiado.
+- Por qué DuckDB y no SQLite: DuckDB está hecho para análisis, lee el CSV directamente sin importarlo y es el motor que usaré en el nivel 2.
+- Reconciliación 61.638: DuckDB cuenta las mismas filas que guardó pandas, así que no se ha perdido ni duplicado nada al leer el CSV (aunque los textos tengan saltos de línea).
+- CPV como texto: si no voy a hacer cuentas con un código, es texto aunque sean números; si fuera número, se perdería el cero de 03000000.
+- GROUP BY: hace una caja por cada valor de la columna y count(*) cuenta lo que hay en cada caja. La columna del GROUP BY va también en el SELECT.
+- Orden de las piezas: SELECT, FROM, WHERE, GROUP BY, ORDER BY, LIMIT. WHERE filtra filas antes de agrupar, así que solo usa columnas reales del CSV, nunca los nombres inventados con AS.
+- Buscar por 'concello' limita a esa palabra y deja fuera los sinónimos (falso negativo): "Ayuntamiento de Vigo" no salía y tenía 127 licitaciones. Para Galicia hace falta la provincia (nivel 2).
+- NULL forma su propia caja: 34.274 filas sin adjudicatario (56 %). Se quita con IS NOT NULL, no con != NULL.
+- Ya subido a GitHub no se reescribe: se arregla con un commit nuevo (style: para cambios de formato).
