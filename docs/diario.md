@@ -220,16 +220,36 @@ Decisión de nube: Azure, por las ofertas junior de Galicia y Asturias.
 
 - Decidí la nube: Azure, porque es lo que más piden en Galicia y en Asturias (mi zona prioritaria). Coste: +6–10 h en el nivel 4.
 
-## Paso 2.1 – Estudiar modelado dimensional (en curso)
+## Paso 2.1 – Estudiar modelado dimensional
 
-Fechas: 2026-12-21
-Tiempo: 1 h 10 min (provisional)
+Fechas: 2026-12-21 y 2026-12-22
+Tiempo: 1 h 30 min
 
-### Notas en sucio (21-dic)
+**Qué hice**
+- Estudié el modelo en estrella: granularidad, hechos, dimensiones y claves sustitutas.
+- Diseñé `fact_adjudicacion`: una fila es un lote adjudicado a una empresa.
+- Repartí las columnas del CSV entre las tablas del modelo.
 
-- Lo que más claro me ha quedado: por qué se hace esto. Si no se decide bien qué es una fila, se duplican resultados y las sumas salen mal.
-- Lo que más me ha costado: el concepto en sí y cómo se divide en tablas. No es muy difícil, lo complicado es imaginármelo. Me ayuda verlo con un ejemplo.
-- Ejemplo que me sirve: una licitación con 3 lotes es 1 fila en `fact_licitacion` y 3 en `fact_adjudicacion`, una por cada lote.
-- Por qué estrella y no E/R: no voy a modificar los datos, quiero operar con ellos.
-- Me lié con quién paga (órgano) y quién gana (empresa), y con los lotes y los CPV.
-- Pendiente de decidir en el 2.3, midiendo con mis datos: qué hago con las licitaciones que tienen varios CPV.
+**Qué falló**
+- Confundí quién paga (órgano) con quién gana (empresa), y los lotes con los CPV.
+- Abrí VS Code desde Windows en vez de desde Ubuntu. Hay que mirar que ponga `WSL: Ubuntu`.
+
+**Qué aprendí**
+- Si no se decide bien qué es una fila, se duplican resultados y las sumas salen mal.
+- Una licitación con 3 lotes es 1 fila en `fact_licitacion` y 3 en `fact_adjudicacion`, una por cada lote.
+- Un JOIN puede perder filas sin dar error: hay que contar antes y después.
+- Uso estrella y no E/R porque no voy a modificar los datos, quiero operar con ellos.
+
+**Qué me costó / qué me sorprendió**
+- El concepto en sí y cómo se divide en tablas. No es muy difícil, lo complicado es imaginármelo.
+
+**Conceptos para repasar**
+- Clave sustituta y fila "Desconocido".
+- Diferencia entre lote y CPV.
+- UTE.
+
+**Pendiente**
+- Decidir en el 2.3, midiendo con mis datos, qué hago con las licitaciones que tienen varios CPV.
+
+**Frase para la entrevista**
+"Mi modelo tiene dos tablas de hechos con distinta granularidad: licitaciones y lotes adjudicados. Así no cuento el mismo presupuesto varias veces."
