@@ -219,3 +219,17 @@ Decisión de nube: Azure, por las ofertas junior de Galicia y Asturias.
 "Al terminar la v0.1 revisé el stack con datos del sector. Cambié Prefect por Airflow porque es el estándar, aunque cueste más montarlo, y descarté Spark porque mis datos caben en DuckDB."
 
 - Decidí la nube: Azure, porque es lo que más piden en Galicia y en Asturias (mi zona prioritaria). Coste: +6–10 h en el nivel 4.
+
+## Paso 2.1 – Estudiar modelado dimensional (en curso)
+
+Fechas: 2026-12-21
+Tiempo: 1 h 10 min (provisional)
+
+### Notas en sucio (21-dic)
+
+- Lo que más claro me ha quedado: por qué se hace esto. Si no se decide bien qué es una fila, se duplican resultados y las sumas salen mal.
+- Lo que más me ha costado: el concepto en sí y cómo se divide en tablas. No es muy difícil, lo complicado es imaginármelo. Me ayuda verlo con un ejemplo.
+- Ejemplo que me sirve: una licitación con 3 lotes es 1 fila en `fact_licitacion` y 3 en `fact_adjudicacion`, una por cada lote.
+- Por qué estrella y no E/R: no voy a modificar los datos, quiero operar con ellos.
+- Me lié con quién paga (órgano) y quién gana (empresa), y con los lotes y los CPV.
+- Pendiente de decidir en el 2.3, midiendo con mis datos: qué hago con las licitaciones que tienen varios CPV.
